@@ -1,0 +1,2 @@
+Upload the files for your extension tasks into this folder.
+Then add each task to the file js/extension-tasks.js
