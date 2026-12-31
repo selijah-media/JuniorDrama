@@ -364,8 +364,12 @@ window.SOURCES = {
    "https://www.friendsofthegroom.org/mirror-tableaux"
   ],
   [
-   "Impro Australia. (2018). <i>Theatresports® Schools Challenge handbook</i> (pp. 15–16, 19–32).",
+   "Impro Australia. (2018). <i>Theatresports® Schools Challenge 2018 handbook</i> (compiled by J. Williams; pp. 10–32). Theatresports® was created by Keith Johnstone and is licensed by the International Theatresports Institute.",
    "https://improaustralia.com.au/"
+  ],
+  [
+   "NSW Department of Education, Learning and Teaching Directorate. (2018, July). <i>Page to stage: Anatomy of a script</i> [PowerPoint slides].",
+   "https://education.nsw.gov.au/"
   ],
   [
    "<i>Junior drama games handbook: Years 7–8</i>. (n.d.). [Unpublished classroom resource].",
@@ -568,6 +572,112 @@ window.SOURCES = {
   [
    "Young Catholics. (2022, August 30). <i>Fruit Salad Game</i> [Video]. YouTube.",
    "https://www.youtube.com/watch?v=rKO1ebiYE90"
+  ]
+ ],
+ "ext": [
+  [
+   "Task sheets, scripts and slides are teacher classroom resources unless a source is named on the page.",
+   ""
+  ],
+  [
+   "Working Dog Productions. <i>Merrick Watts is a dodgy tradie! Thank God You’re Here</i> [Video]. YouTube.",
+   "https://www.youtube.com/watch?v=quIKiy9bJpg"
+  ],
+  [
+   "Mr Bean. <i>The Return of Mr. Bean, episode 2</i> [Video]. YouTube.",
+   "https://www.youtube.com/watch?v=YtfQLyy43Xg"
+  ],
+  [
+   "Will Tribble. <i>Forrest Gump in one minute, in one take</i> [Video]. YouTube.",
+   "https://www.youtube.com/watch?v=nOvgJ0TxdfI"
+  ],
+  [
+   "Regginaldy. <i>Movies in 60 seconds: “Rocky”</i> [Video]. YouTube.",
+   "https://www.youtube.com/watch?v=ZzVeUOII0oM"
+  ],
+  [
+   "CinemaSuperbus. <i>UP [in 60 seconds]</i> [Video]. YouTube.",
+   "https://www.youtube.com/watch?v=NxyaYTP_Sgs"
+  ],
+  [
+   "Emily Murphy-Smith. <i>Toy Story: 60 second remake</i> [Video]. YouTube.",
+   "https://www.youtube.com/watch?v=qbwycXpWgZI"
+  ],
+  [
+   "Pastor Junald. <i>James Corden’s Tony Awards 2016 opening with musical titles</i> [Video]. YouTube.",
+   "https://www.youtube.com/watch?v=kO3OoJsUmmA"
+  ],
+  [
+   "Asaki Takaya. <i>Ten Duel Commandments: Hamilton</i> [Video]. YouTube.",
+   "https://www.youtube.com/watch?v=TW3-3Xy0kCo"
+  ],
+  [
+   "Howard Sherman. <i>Hamilton Ham4Ham 9/11/15: “Love for the Techies Day”</i> [Video]. YouTube.",
+   "https://www.youtube.com/watch?v=XqE-mGI5OaM"
+  ],
+  [
+   "Benjamin Portman. <i>Dorothy entering Technicolor</i> [Video]. YouTube.",
+   "https://www.youtube.com/watch?v=x6D8PAGelN8"
+  ],
+  [
+   "Misty Marie. <i>The Wizard of Oz: Follow the Yellow Brick Road</i> [Video]. YouTube.",
+   "https://www.youtube.com/watch?v=6QoELNjcc9w"
+  ],
+  [
+   "4evertheDisneySongs. <i>Heigh Ho: Snow White and the Seven Dwarfs</i> [Video]. YouTube.",
+   "https://www.youtube.com/watch?v=HI0x0KYChq4"
+  ],
+  [
+   "Rodgers &amp; Hammerstein. <i>“Do-Re-Mi”: The Sound of Music (1965)</i> [Video]. YouTube.",
+   "https://www.youtube.com/watch?v=drnBMAEA3AM"
+  ],
+  [
+   "The Ed Sullivan Show. <i>Cast of Hair: “Aquarius &amp; Let the Sunshine In”</i> [Video]. YouTube.",
+   "https://www.youtube.com/watch?v=rCXSA_biSw4"
+  ],
+  [
+   "Timeless Music. <i>Grease: You’re the One That I Want</i> [Video]. YouTube.",
+   "https://www.youtube.com/watch?v=7oKPYe53h78"
+  ],
+  [
+   "The Shows Must Go On!. <i>Joseph’s Coat: Joseph and the Amazing Technicolor Dreamcoat</i> [Video]. YouTube.",
+   "https://www.youtube.com/watch?v=xp4Fym1KImY"
+  ],
+  [
+   "Boxoffice Movie Scenes. <i>“Let’s DANCE!”: Footloose ending scene</i> [Video]. YouTube.",
+   "https://www.youtube.com/watch?v=e-OG0EyJyV8"
+  ],
+  [
+   "AVROTROS. <i>The Lion King: Circle of Life, Musical Awards Gala 2018</i> [Video]. YouTube.",
+   "https://www.youtube.com/watch?v=ewOAsUWQJvo"
+  ],
+  [
+   "Hairsprayhome. <i>Welcome to the 60’s</i> [Video]. YouTube.",
+   "https://www.youtube.com/watch?v=yW3Brk5El8Y"
+  ],
+  [
+   "01legallyblondelover. <i>Legally Blonde the Musical: Omigod You Guys</i> [Video]. YouTube.",
+   "https://www.youtube.com/watch?v=47D8ZJUMI8k"
+  ],
+  [
+   "DisneyMusicVEVO. <i>High School Musical cast: Stick to the Status Quo</i> [Video]. YouTube.",
+   "https://www.youtube.com/watch?v=yE07FbWmew8"
+  ],
+  [
+   "Rotten Tomatoes Coming Soon. <i>Waitress: The Musical, opening scene</i> [Video]. YouTube.",
+   "https://www.youtube.com/watch?v=nvxKROfe05I"
+  ],
+  [
+   "Praline Entertainment. <i>The Greatest Showman: Come Alive</i> [Video]. YouTube.",
+   "https://www.youtube.com/watch?v=JYrc-kWEccg"
+  ],
+  [
+   "Flounder69. <i>Beauty and the Beast: Belle</i> [Video]. YouTube.",
+   "https://www.youtube.com/watch?v=jU77vmVuYys"
+  ],
+  [
+   "Wicked Movie. <i>Wicked: What Is This Feeling</i> [Video]. YouTube.",
+   "https://www.youtube.com/watch?v=amgPXKrFZVg"
   ]
  ]
 };

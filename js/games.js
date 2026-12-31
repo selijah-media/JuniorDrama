@@ -1,4 +1,4 @@
-/* All 53 games. Each block is one game: change the words inside the quote marks to edit it. */
+/* All 80 games. Each block is one game: change the words inside the quote marks to edit it. */
 window.GAMES = [
  {
   "id": "stop-go-jump-clap",
@@ -758,10 +758,10 @@ window.GAMES = [
   "id": "commercial",
   "n": "Commercial",
   "cat": "theatresports",
-  "time": "1 minute",
+  "time": "Up to 1 minute",
   "group": "Groups of 3–5",
   "size": "s",
-  "eq": "Optional imaginary product prompt",
+  "eq": "Nothing",
   "dev": "Persuasive speaking, character, teamwork, improvising, audience awareness",
   "steps": [
    "Choose an unusual product or service, such as self-folding socks or a homework-eating robot.",
@@ -780,13 +780,15 @@ window.GAMES = [
     "Impro Australia: Schools Challenge",
     "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
    ]
-  ]
+  ],
+  "lim": 1,
+  "ask": "product"
  },
  {
   "id": "gibberish-scene",
   "n": "Gibberish Scene",
   "cat": "theatresports",
-  "time": "1 minute",
+  "time": "Up to 1 minute",
   "group": "Pairs or groups of 3–4",
   "size": "ps",
   "eq": "Nothing",
@@ -808,13 +810,15 @@ window.GAMES = [
     "Impro Australia: Schools Challenge",
     "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
    ]
-  ]
+  ],
+  "lim": 1,
+  "ask": "activity"
  },
  {
   "id": "mime-scene",
   "n": "Mime Scene",
   "cat": "theatresports",
-  "time": "1 minute",
+  "time": "Up to 1 minute",
   "group": "Groups of 2–4",
   "size": "s",
   "eq": "Nothing",
@@ -837,13 +841,15 @@ window.GAMES = [
     "Impro Australia: Schools Challenge",
     "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
    ]
-  ]
+  ],
+  "lim": 1,
+  "ask": "activity"
  },
  {
   "id": "slow-motion-commentary",
   "n": "Slow-Motion Commentary",
   "cat": "theatresports",
-  "time": "1–2 minutes",
+  "time": "Up to 1 minute",
   "group": "Groups of 3–5",
   "size": "s",
   "eq": "Nothing",
@@ -861,13 +867,15 @@ window.GAMES = [
     "Impro Australia: Schools Challenge",
     "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
    ]
-  ]
+  ],
+  "lim": 1,
+  "ask": "everyday"
  },
  {
   "id": "sound-effects",
   "n": "Sound Effects",
   "cat": "theatresports",
-  "time": "1–2 minutes",
+  "time": "Up to 1 minute",
   "group": "Groups of 3–5",
   "size": "s",
   "eq": "Optional everyday objects for safe sound-making",
@@ -885,13 +893,15 @@ window.GAMES = [
     "Impro Australia: Schools Challenge",
     "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
    ]
-  ]
+  ],
+  "lim": 1,
+  "ask": "activity"
  },
  {
   "id": "word-at-a-time-story",
   "n": "Word-at-a-Time Story",
   "cat": "theatresports",
-  "time": "1–2 minutes",
+  "time": "Up to 1 minute",
   "group": "Groups of 3–6",
   "size": "s",
   "eq": "Nothing",
@@ -914,13 +924,15 @@ window.GAMES = [
     "Impro Australia: Schools Challenge",
     "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
    ]
-  ]
+  ],
+  "lim": 1,
+  "ask": "title"
  },
  {
   "id": "alphabet-scene",
   "n": "Alphabet Scene",
   "cat": "theatresports",
-  "time": "1–2 minutes",
+  "time": "Up to 2 minutes",
   "group": "Pairs",
   "size": "p",
   "eq": "Nothing",
@@ -942,13 +954,15 @@ window.GAMES = [
     "Impro Australia: Schools Challenge",
     "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
    ]
-  ]
+  ],
+  "lim": 2,
+  "ask": "activity"
  },
  {
   "id": "change-game",
   "n": "Change Game",
   "cat": "theatresports",
-  "time": "1–2 minutes",
+  "time": "Up to 2 minutes",
   "group": "Pairs or groups of 3–4",
   "size": "ps",
   "eq": "A caller",
@@ -972,16 +986,19 @@ window.GAMES = [
     "Impro Australia: Schools Challenge",
     "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
    ]
-  ]
+  ],
+  "lim": 2,
+  "ask": "activity",
+  "call": "change"
  },
  {
   "id": "character-swap",
   "n": "Character Swap",
   "cat": "theatresports",
-  "time": "1–2 minutes",
+  "time": "Up to 2 minutes",
   "group": "Groups of 3–4",
   "size": "s",
-  "eq": "Nothing",
+  "eq": "A caller",
   "dev": "Characterisation, physical transformation, observation, memory and adaptability",
   "steps": [
    "Start a scene with clearly different characters and physical choices.",
@@ -1002,16 +1019,19 @@ window.GAMES = [
     "Impro Australia: Schools Challenge",
     "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
    ]
-  ]
+  ],
+  "lim": 2,
+  "ask": "activity",
+  "call": "swap"
  },
  {
   "id": "emotional-swap",
   "n": "Emotional Swap",
   "cat": "theatresports",
-  "time": "1–2 minutes",
+  "time": "Up to 2 minutes",
   "group": "Pairs",
   "size": "p",
-  "eq": "Emotion prompts",
+  "eq": "Nothing",
   "dev": "Emotional range, reaction, character development and justification",
   "steps": [
    "Each performer begins with an opposite emotion, such as excited and disappointed.",
@@ -1032,13 +1052,15 @@ window.GAMES = [
     "Impro Australia: Schools Challenge",
     "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
    ]
-  ]
+  ],
+  "lim": 2,
+  "ask": "emotions2"
  },
  {
   "id": "entrances-exits",
   "n": "Entrances & Exits",
   "cat": "theatresports",
-  "time": "1–2 minutes",
+  "time": "Up to 2 minutes",
   "group": "Groups of 3–5",
   "size": "s",
   "eq": "Nothing",
@@ -1062,13 +1084,15 @@ window.GAMES = [
     "Impro Australia: Schools Challenge",
     "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
    ]
-  ]
+  ],
+  "lim": 2,
+  "ask": "activity"
  },
  {
   "id": "human-props",
   "n": "Human Props",
   "cat": "theatresports",
-  "time": "1–2 minutes",
+  "time": "Up to 2 minutes",
   "group": "Groups of 4–6",
   "size": "s",
   "eq": "Nothing",
@@ -1091,16 +1115,18 @@ window.GAMES = [
     "Impro Australia: Schools Challenge",
     "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
    ]
-  ]
+  ],
+  "lim": 2,
+  "ask": "place"
  },
  {
   "id": "number-words",
   "n": "Number Words",
   "cat": "theatresports",
-  "time": "1–2 minutes",
+  "time": "Up to 2 minutes",
   "group": "Pairs or groups of 3–4",
   "size": "ps",
-  "eq": "Number prompts",
+  "eq": "A caller",
   "dev": "Concentration, verbal agility, listening, improvisation and teamwork",
   "steps": [
    "Begin an improvised scene.",
@@ -1115,13 +1141,16 @@ window.GAMES = [
     "Impro Australia: Schools Challenge",
     "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
    ]
-  ]
+  ],
+  "lim": 2,
+  "ask": "activity",
+  "call": "number"
  },
  {
   "id": "puppets",
   "n": "Puppets",
   "cat": "theatresports",
-  "time": "1–2 minutes",
+  "time": "Up to 2 minutes",
   "group": "Pairs",
   "size": "p",
   "eq": "Nothing",
@@ -1145,16 +1174,18 @@ window.GAMES = [
     "Impro Australia: Schools Challenge",
     "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
    ]
-  ]
+  ],
+  "lim": 2,
+  "ask": "activity"
  },
  {
   "id": "shared-story",
   "n": "Shared Story",
   "cat": "theatresports",
-  "time": "2–3 minutes",
+  "time": "Up to 2 minutes",
   "group": "Groups of 3–5",
   "size": "s",
-  "eq": "Optional genre prompts",
+  "eq": "Nothing",
   "dev": "Ensemble storytelling, narrative structure, accepting offers, genre and turn-taking",
   "steps": [
    "Choose a title and, if you like, a genre such as adventure, mystery or fairy tale.",
@@ -1174,13 +1205,15 @@ window.GAMES = [
     "Impro Australia: Schools Challenge",
     "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
    ]
-  ]
+  ],
+  "lim": 2,
+  "ask": "title"
  },
  {
   "id": "speaking-in-one-voice",
   "n": "Speaking in One Voice",
   "cat": "theatresports",
-  "time": "1–2 minutes",
+  "time": "Up to 2 minutes",
   "group": "Pairs or groups of 3",
   "size": "ps",
   "eq": "Nothing",
@@ -1197,13 +1230,15 @@ window.GAMES = [
     "Impro Australia: Schools Challenge",
     "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
    ]
-  ]
+  ],
+  "lim": 2,
+  "ask": "activity"
  },
  {
   "id": "stunt-doubles",
   "n": "Stunt Doubles",
   "cat": "theatresports",
-  "time": "1–2 minutes",
+  "time": "Up to 2 minutes",
   "group": "Groups of 4",
   "size": "s",
   "eq": "Nothing",
@@ -1227,13 +1262,15 @@ window.GAMES = [
     "Impro Australia: Schools Challenge",
     "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
    ]
-  ]
+  ],
+  "lim": 2,
+  "ask": "everyday"
  },
  {
   "id": "subtitles",
   "n": "Subtitles",
   "cat": "theatresports",
-  "time": "1–2 minutes",
+  "time": "Up to 2 minutes",
   "group": "Groups of 4",
   "size": "s",
   "eq": "Nothing",
@@ -1256,16 +1293,18 @@ window.GAMES = [
     "Impro Australia: Schools Challenge",
     "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
    ]
-  ]
+  ],
+  "lim": 2,
+  "ask": "title"
  },
  {
   "id": "emotional-rollercoaster",
   "n": "Emotional Rollercoaster",
   "cat": "theatresports",
-  "time": "2–3 minutes",
+  "time": "Up to 3 minutes",
   "group": "Groups of 3–5",
   "size": "s",
-  "eq": "Emotion prompts",
+  "eq": "A caller",
   "dev": "Emotional range, character consistency, reaction, adaptability and storytelling",
   "steps": [
    "Begin a normal scene in a clear location.",
@@ -1285,16 +1324,19 @@ window.GAMES = [
     "Impro Australia: Schools Challenge",
     "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
    ]
-  ]
+  ],
+  "lim": 3,
+  "ask": "activity",
+  "call": "emotion"
  },
  {
   "id": "genre-replay",
   "n": "Genre Replay",
   "cat": "theatresports",
-  "time": "2–3 minutes",
+  "time": "Up to 3 minutes",
   "group": "Groups of 3–5",
   "size": "s",
-  "eq": "Genre prompts",
+  "eq": "A caller",
   "dev": "Genre conventions, style, characterisation, adaptation and performance choices",
   "steps": [
    "Improvise a short scene with one clear event.",
@@ -1315,16 +1357,19 @@ window.GAMES = [
     "Impro Australia: Schools Challenge",
     "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
    ]
-  ]
+  ],
+  "lim": 3,
+  "ask": "activity",
+  "call": "genre"
  },
  {
   "id": "play-in-the-style-of",
   "n": "Play in the Style Of",
   "cat": "theatresports",
-  "time": "2–3 minutes",
+  "time": "Up to 3 minutes",
   "group": "Groups of 3–5",
   "size": "s",
-  "eq": "Familiar story and genre prompts",
+  "eq": "Nothing",
   "dev": "Genre, storytelling, adaptation, conventions, character and ensemble improvisation",
   "steps": [
    "Choose a familiar story and a genre.",
@@ -1339,13 +1384,15 @@ window.GAMES = [
     "Impro Australia: Schools Challenge",
     "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
    ]
-  ]
+  ],
+  "lim": 3,
+  "ask": "storygenre"
  },
  {
   "id": "pop-up-story-book",
   "n": "Pop-Up Story Book",
   "cat": "theatresports",
-  "time": "2–3 minutes",
+  "time": "Up to 3 minutes",
   "group": "Groups of 4–6",
   "size": "s",
   "eq": "Nothing",
@@ -1363,13 +1410,15 @@ window.GAMES = [
     "Impro Australia: Schools Challenge",
     "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
    ]
-  ]
+  ],
+  "lim": 3,
+  "ask": "title"
  },
  {
   "id": "sit-stand-kneel-lie",
   "n": "Sit, Stand, Kneel, Lie",
   "cat": "theatresports",
-  "time": "2–3 minutes",
+  "time": "Up to 3 minutes",
   "group": "Groups of 4–5",
   "size": "s",
   "eq": "Open floor space",
@@ -1392,13 +1441,15 @@ window.GAMES = [
     "Impro Australia: Schools Challenge",
     "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
    ]
-  ]
+  ],
+  "lim": 3,
+  "ask": "activity"
  },
  {
   "id": "soap-opera",
   "n": "Soap Opera",
   "cat": "theatresports",
-  "time": "2–3 minutes",
+  "time": "Up to 3 minutes",
   "group": "Groups of 3–5",
   "size": "s",
   "eq": "Nothing",
@@ -1422,13 +1473,15 @@ window.GAMES = [
     "Impro Australia: Schools Challenge",
     "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
    ]
-  ]
+  ],
+  "lim": 3,
+  "ask": "activity"
  },
  {
   "id": "typewriter",
   "n": "Typewriter",
   "cat": "theatresports",
-  "time": "2–3 minutes",
+  "time": "Up to 3 minutes",
   "group": "Groups of 4–6",
   "size": "s",
   "eq": "Nothing",
@@ -1451,6 +1504,743 @@ window.GAMES = [
     "Impro Australia: Schools Challenge",
     "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
    ]
-  ]
+  ],
+  "lim": 3,
+  "ask": "firstline"
+ },
+ {
+  "id": "i-love-you",
+  "n": "I Love You",
+  "cat": "theatresports",
+  "time": "Up to 1 minute",
+  "group": "Groups of 3–5",
+  "size": "s",
+  "eq": "Nothing",
+  "dev": "Reacting, justifying, character relationships and storytelling",
+  "steps": [
+   "Get a very unromantic activity or place.",
+   "Start a scene there and show who you are to each other.",
+   "At some point, one character must say the words “I love you”.",
+   "It could be said to a friend, a pet or a sandwich. Make it make sense.",
+   "Everyone else reacts, and the scene changes because of it."
+  ],
+  "vary": "Swap the line for “I’ve been meaning to tell you…”.",
+  "y9": "Make the line land at the turning point of the story, so it creates or solves the problem.",
+  "links": [
+   [
+    "Impro Australia: Schools Challenge",
+    "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
+   ]
+  ],
+  "lim": 1,
+  "ask": "activity"
+ },
+ {
+  "id": "poem",
+  "n": "Poem",
+  "cat": "theatresports",
+  "time": "Up to 1 minute",
+  "group": "Groups of 3–5",
+  "size": "s",
+  "eq": "Nothing",
+  "dev": "Rhyme, rhythm, listening, turn-taking and vocal expression",
+  "steps": [
+   "Get a title for a poem that has never been written.",
+   "Stand in a line and decide the order you will speak in.",
+   "Each person says one line, always in the same order.",
+   "Listen for the last word and build a rhyme pattern together.",
+   "Finish with a strong last line and a bow."
+  ],
+  "vary": "Drop the rhyme and focus on rhythm and strong images.",
+  "y9": "Have the group act out each line as it is spoken.",
+  "links": [
+   [
+    "Impro Australia: Schools Challenge",
+    "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
+   ]
+  ],
+  "lim": 1,
+  "ask": "title"
+ },
+ {
+  "id": "double-figures",
+  "n": "Double Figures",
+  "cat": "theatresports",
+  "time": "Up to 2 minutes",
+  "group": "Groups of 3–5",
+  "size": "s",
+  "eq": "Nothing",
+  "dev": "Physical comedy, listening, justifying and working as one",
+  "steps": [
+   "Two people play the characters and keep their own arms behind their backs.",
+   "Two others stand behind them and become their arms. Check that everyone is comfortable first.",
+   "Play the scene. The speaker explains whatever the hands are doing.",
+   "The hands follow whatever the speaker says.",
+   "Try it as an expert being interviewed if you need a way in."
+  ],
+  "vary": "Arms can stand beside the speaker instead of behind, with no contact needed.",
+  "y9": "Let the hands show what the character is secretly feeling while the voice says the opposite.",
+  "links": [
+   [
+    "Impro Australia: Schools Challenge",
+    "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
+   ]
+  ],
+  "lim": 2,
+  "ask": "job"
+ },
+ {
+  "id": "emotional-replay",
+  "n": "Emotional Replay",
+  "cat": "theatresports",
+  "time": "Up to 3 minutes",
+  "group": "Groups of 3–5",
+  "size": "s",
+  "eq": "A caller",
+  "dev": "Emotional range, memory, character and contrast",
+  "steps": [
+   "Play a simple 30 second scene with no strong emotion.",
+   "The caller names an emotion.",
+   "Play the same scene again with everybody full of that emotion.",
+   "Keep the same events, but let the emotion change how things are said and done.",
+   "Repeat with two more emotions."
+  ],
+  "vary": "Do two replays instead of three.",
+  "y9": "Let the emotion change the ending, but not the events that lead to it.",
+  "links": [
+   [
+    "Impro Australia: Schools Challenge",
+    "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
+   ]
+  ],
+  "lim": 3,
+  "ask": "activity",
+  "call": "emotion"
+ },
+ {
+  "id": "playbook",
+  "n": "Playbook",
+  "cat": "theatresports",
+  "time": "Up to 3 minutes",
+  "group": "Groups of 3–5",
+  "size": "s",
+  "eq": "A book or a play script",
+  "dev": "Justifying, listening, quick thinking and teamwork",
+  "steps": [
+   "One player holds a book. They may only speak by reading lines from it.",
+   "Everyone else plays the scene normally.",
+   "The reader chooses any line when it is their turn to speak.",
+   "The others make each strange line make sense and keep the story moving."
+  ],
+  "vary": "Pick three or four lines before you start.",
+  "y9": "Give the reader a clear want, so the odd lines still sound like someone chasing a goal.",
+  "links": [
+   [
+    "Impro Australia: Schools Challenge",
+    "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
+   ]
+  ],
+  "lim": 3,
+  "ask": "activity"
+ },
+ {
+  "id": "song",
+  "n": "Song",
+  "cat": "theatresports",
+  "time": "Up to 2 minutes",
+  "group": "Groups of 3–5",
+  "size": "s",
+  "eq": "Optional backing music",
+  "dev": "Vocal expression, rhyme, courage and ensemble",
+  "steps": [
+   "Get a title for a song that doesn’t exist yet.",
+   "Choose a style, such as country, rap or rock.",
+   "Share out the verses and bring everyone in on a simple chorus.",
+   "Repeat the chorus so the audience can sing along.",
+   "Finish together. This one is a finals game, so save it for a brave day."
+  ],
+  "vary": "Speak the verses and only sing the chorus.",
+  "y9": "Tell a complete story across two verses, with the chorus meaning something new the second time.",
+  "links": [
+   [
+    "Impro Australia: Schools Challenge",
+    "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
+   ]
+  ],
+  "lim": 2,
+  "ask": "title"
+ },
+ {
+  "id": "ballet",
+  "n": "Ballet",
+  "cat": "theatresports",
+  "time": "Up to 3 minutes",
+  "group": "Groups of 3–5",
+  "size": "s",
+  "eq": "Optional music",
+  "dev": "Movement, physical storytelling, ensemble and expression",
+  "steps": [
+   "Get an activity or a job that would never normally be a ballet.",
+   "Tell the whole story through dance and movement. No talking.",
+   "One player can introduce each part from the side.",
+   "Use big shapes, levels and expressions. You don’t need to know any ballet.",
+   "Finish with a final group picture. This is a finals game."
+  ],
+  "vary": "Use slow motion movement instead of dance.",
+  "y9": "Give each character their own repeated movement, then change it when the character changes.",
+  "links": [
+   [
+    "Impro Australia: Schools Challenge",
+    "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
+   ]
+  ],
+  "lim": 3,
+  "ask": "activity"
+ },
+ {
+  "id": "opera",
+  "n": "Opera",
+  "cat": "theatresports",
+  "time": "Up to 3 minutes",
+  "group": "Groups of 3–5",
+  "size": "s",
+  "eq": "Optional music",
+  "dev": "Vocal expression, heightened character and storytelling",
+  "steps": [
+   "Get a title for a brand new opera.",
+   "Sing every line. It doesn’t have to rhyme and it doesn’t have to be pretty.",
+   "Hold the big moments and use grand gestures.",
+   "Let the problem get bigger until it is solved, or everyone is heartbroken.",
+   "This is a finals game, so go all in."
+  ],
+  "vary": "Speak in a dramatic, drawn-out opera voice instead of singing.",
+  "y9": "Bring two characters’ songs together so they sing different thoughts at once.",
+  "links": [
+   [
+    "Impro Australia: Schools Challenge",
+    "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
+   ]
+  ],
+  "lim": 3,
+  "ask": "title"
+ },
+ {
+  "id": "sing-about-it",
+  "n": "Sing About It",
+  "cat": "theatresports",
+  "time": "Up to 3 minutes",
+  "group": "Groups of 3–5",
+  "size": "s",
+  "eq": "A caller",
+  "dev": "Vocal expression, quick thinking and showing feelings",
+  "steps": [
+   "Start a normal scene.",
+   "When the caller says “Sing about it”, the last person to speak sings a line or two about how they feel.",
+   "When the song ends, go straight back into the scene.",
+   "Make up the songs. Don’t use ones that already exist.",
+   "This is a finals game."
+  ],
+  "vary": "Call “Rap about it” or “Rhyme about it” instead.",
+  "y9": "Let the song reveal something the character would never say out loud.",
+  "links": [
+   [
+    "Impro Australia: Schools Challenge",
+    "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
+   ]
+  ],
+  "lim": 3,
+  "ask": "activity",
+  "call": "sing"
+ },
+ {
+  "id": "asides",
+  "n": "Asides",
+  "cat": "theatresports",
+  "time": "Up to 2 minutes",
+  "group": "Groups of 3–5",
+  "size": "s",
+  "eq": "Nothing",
+  "dev": "Inner thoughts, focus and dramatic irony",
+  "steps": [
+   "Play a scene as normal.",
+   "At any time, a player can step towards the audience. Everyone else freezes.",
+   "The player tells the audience what their character secretly thinks or plans.",
+   "They step back in and the scene carries on. The other characters didn’t hear a thing."
+  ],
+  "vary": "The caller says “Aside” and points to a player.",
+  "y9": "Use the asides so the audience knows something that one character doesn’t.",
+  "links": [
+   [
+    "Impro Australia: Schools Challenge",
+    "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
+   ]
+  ],
+  "lim": 2,
+  "ask": "activity",
+  "senior": 1
+ },
+ {
+  "id": "character-dub",
+  "n": "Character Dub",
+  "cat": "theatresports",
+  "time": "Up to 2 minutes",
+  "group": "Groups of 3–5",
+  "size": "s",
+  "eq": "Nothing",
+  "dev": "Listening, lip-sync, physical offers and teamwork",
+  "steps": [
+   "Two or three players act on stage without using their voices.",
+   "Players at the side provide a voice for each of them.",
+   "On stage, move your mouth along as well as you can.",
+   "Actors make physical offers for the voices to explain, and voices give lines for the actors to react to."
+  ],
+  "vary": "Give each voice a distinct accent, speed or mood.",
+  "y9": "Let the actors lead for a minute, then let the voices lead, without announcing the swap.",
+  "links": [
+   [
+    "Impro Australia: Schools Challenge",
+    "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
+   ]
+  ],
+  "lim": 2,
+  "ask": "activity",
+  "senior": 1
+ },
+ {
+  "id": "point-of-view-replay",
+  "n": "Point of View Replay",
+  "cat": "theatresports",
+  "time": "Up to 3 minutes",
+  "group": "Groups of 3–5",
+  "size": "s",
+  "eq": "A caller",
+  "dev": "Perspective, exaggeration, character and memory",
+  "steps": [
+   "Play a simple 30 second scene.",
+   "The caller names one character. Replay the scene from that character’s point of view.",
+   "That character becomes the hero. Everyone else becomes an exaggerated version of how the hero sees them.",
+   "Replay it for two more characters."
+  ],
+  "vary": "Do two points of view instead of three.",
+  "y9": "Make the audience change their mind about who was right.",
+  "links": [
+   [
+    "Impro Australia: Schools Challenge",
+    "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
+   ]
+  ],
+  "lim": 3,
+  "ask": "activity",
+  "call": "view",
+  "senior": 1
+ },
+ {
+  "id": "first-line-last-line",
+  "n": "First Line, Last Line",
+  "cat": "theatresports",
+  "time": "Up to 2 minutes",
+  "group": "Groups of 3–5",
+  "size": "s",
+  "eq": "Nothing",
+  "dev": "Narrative structure, focus and working towards an ending",
+  "steps": [
+   "Get a first line and a last line that have nothing to do with each other.",
+   "Start the scene with the first line.",
+   "Build a story that slowly heads towards the last line.",
+   "End the scene on the last line."
+  ],
+  "vary": "Let the audience shout the last line with you.",
+  "y9": "Arrive at the last line through a change in a character, not a coincidence.",
+  "links": [
+   [
+    "Impro Australia: Schools Challenge",
+    "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
+   ]
+  ],
+  "lim": 2,
+  "ask": "lines",
+  "senior": 1
+ },
+ {
+  "id": "four-square-emotions",
+  "n": "Four Square Emotions",
+  "cat": "theatresports",
+  "time": "Up to 2 minutes",
+  "group": "Groups of 3–5",
+  "size": "s",
+  "eq": "Tape or cones to mark four squares",
+  "dev": "Emotional range, justifying and use of space",
+  "steps": [
+   "Split the stage into four squares and give each one an emotion.",
+   "Play a scene. When you step into a square, you feel that emotion.",
+   "Give a reason in the story for each change.",
+   "Use the whole space."
+  ],
+  "vary": "Use two halves instead of four squares.",
+  "y9": "Choose where to move because of what your character wants, so the emotions drive the plot.",
+  "links": [
+   [
+    "Impro Australia: Schools Challenge",
+    "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
+   ]
+  ],
+  "lim": 2,
+  "ask": "emotions4",
+  "senior": 1
+ },
+ {
+  "id": "historical-replay",
+  "n": "Historical Replay",
+  "cat": "theatresports",
+  "time": "Up to 3 minutes",
+  "group": "Groups of 3–5",
+  "size": "s",
+  "eq": "A caller",
+  "dev": "Style, context, language and adaptation",
+  "steps": [
+   "Play a simple 30 second scene set today.",
+   "The caller names a time in history.",
+   "Replay the scene in that time. Change the objects, jobs and way of speaking.",
+   "Repeat for two more times in history."
+  ],
+  "vary": "Include the future as one of the times.",
+  "y9": "Show how status and power would be different in each time.",
+  "links": [
+   [
+    "Impro Australia: Schools Challenge",
+    "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
+   ]
+  ],
+  "lim": 3,
+  "ask": "activity",
+  "call": "era",
+  "senior": 1
+ },
+ {
+  "id": "mirror-faces",
+  "n": "Mirror Faces",
+  "cat": "theatresports",
+  "time": "Up to 2 minutes",
+  "group": "Groups of 3–5",
+  "size": "s",
+  "eq": "Nothing",
+  "dev": "Facial expression, physical character and commitment",
+  "steps": [
+   "Each player is given a facial expression.",
+   "Hold that face and let it decide your voice, walk and attitude.",
+   "Play the scene as the person that face belongs to.",
+   "The face can shift a little as things happen, but keep its main shape."
+  ],
+  "vary": "Draw your own face shape on paper and swap with a partner.",
+  "y9": "Let the story slowly push your character to a new face by the end.",
+  "links": [
+   [
+    "Impro Australia: Schools Challenge",
+    "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
+   ]
+  ],
+  "lim": 2,
+  "ask": "faces",
+  "senior": 1
+ },
+ {
+  "id": "persuasion",
+  "n": "Persuasion",
+  "cat": "theatresports",
+  "time": "Up to 2 minutes",
+  "group": "Groups of 3–5",
+  "size": "s",
+  "eq": "Nothing",
+  "dev": "Tactics, status, objectives and yielding",
+  "steps": [
+   "One character doesn’t want to do something. Decide what it is.",
+   "The others try to change their mind.",
+   "Try a new tactic each time, such as charm, facts, guilt or a deal.",
+   "In the end the character gives in, and we see them do it."
+  ],
+  "vary": "Give the persuaders a list of tactics to work through.",
+  "y9": "Find the one thing that truly matters to the character, and make that the reason they change.",
+  "links": [
+   [
+    "Impro Australia: Schools Challenge",
+    "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
+   ]
+  ],
+  "lim": 2,
+  "ask": "activity",
+  "senior": 1
+ },
+ {
+  "id": "rhyming-couplets",
+  "n": "Rhyming Couplets",
+  "cat": "theatresports",
+  "time": "Up to 2 minutes",
+  "group": "Groups of 3–5",
+  "size": "s",
+  "eq": "Nothing",
+  "dev": "Language, rhythm, listening and quick thinking",
+  "steps": [
+   "Play a scene where every line rhymes with another line.",
+   "Rhyme with yourself by saying two lines, or let your partner finish the rhyme.",
+   "Keep the story moving. A simple rhyme is better than a long pause.",
+   "Give the scene a proper ending, with a rhyme of course."
+  ],
+  "vary": "Rhyme only when the caller claps.",
+  "y9": "Give a high status character neat rhymes and a low status character messy ones.",
+  "links": [
+   [
+    "Impro Australia: Schools Challenge",
+    "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
+   ]
+  ],
+  "lim": 2,
+  "ask": "activity",
+  "senior": 1
+ },
+ {
+  "id": "status-transition",
+  "n": "Status Transition",
+  "cat": "theatresports",
+  "time": "Up to 2 minutes",
+  "group": "Groups of 3–5",
+  "size": "s",
+  "eq": "Nothing",
+  "dev": "Status, body language, voice and character change",
+  "steps": [
+   "Two players start with opposite status, one high and one low.",
+   "Show status with posture, eye contact, pace and voice.",
+   "Let something happen that begins to tip the balance.",
+   "By the end, the two have swapped status. They are still the same people."
+  ],
+  "vary": "Use a scale from 1 to 10 and move one number at a time.",
+  "y9": "Make the swap happen through tiny moments, with no single big event.",
+  "links": [
+   [
+    "Impro Australia: Schools Challenge",
+    "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
+   ]
+  ],
+  "lim": 2,
+  "ask": "activity",
+  "senior": 1
+ },
+ {
+  "id": "open-scene",
+  "n": "Open Scene",
+  "cat": "theatresports",
+  "time": "Up to 2 minutes",
+  "group": "Groups of 3–5",
+  "size": "s",
+  "eq": "Nothing",
+  "dev": "Character, setting, story and trust",
+  "steps": [
+   "Get a title, an activity or a place.",
+   "There are no game rules here. Just play a scene.",
+   "Show who, where and what in the first few lines.",
+   "Find a problem, make it matter and solve it."
+  ],
+  "vary": "Agree on the setting before you begin.",
+  "y9": "Use silence on purpose at least once.",
+  "links": [
+   [
+    "Impro Australia: Schools Challenge",
+    "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
+   ]
+  ],
+  "lim": 2,
+  "ask": "title",
+  "senior": 1
+ },
+ {
+  "id": "animal-characters",
+  "n": "Animal Characters",
+  "cat": "theatresports",
+  "time": "Up to 3 minutes",
+  "group": "Groups of 3–5",
+  "size": "s",
+  "eq": "Nothing",
+  "dev": "Physical character, voice and transformation",
+  "steps": [
+   "Each player is given an animal.",
+   "Play a human who has that animal’s energy. You are not the animal itself.",
+   "Use its rhythm, posture and temper to shape your voice and walk.",
+   "Play the scene and let the animals clash."
+  ],
+  "vary": "Guess each other’s animals at the end.",
+  "y9": "Start at 90 per cent animal and finish at 10 per cent, or the other way around.",
+  "links": [
+   [
+    "Impro Australia: Schools Challenge",
+    "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
+   ]
+  ],
+  "lim": 3,
+  "ask": "animals",
+  "senior": 1
+ },
+ {
+  "id": "genre-rollercoaster",
+  "n": "Genre Rollercoaster",
+  "cat": "theatresports",
+  "time": "Up to 3 minutes",
+  "group": "Groups of 3–5",
+  "size": "s",
+  "eq": "A caller",
+  "dev": "Genre, style, flexibility and story",
+  "steps": [
+   "Start a normal scene set today.",
+   "Every 20 to 30 seconds the caller names a new genre.",
+   "Change straight away to match it. Keep the same story going.",
+   "Finish the story in whatever genre you land on."
+  ],
+  "vary": "Use three genres and give each a full minute.",
+  "y9": "Use sound, lighting ideas and movement to mark each genre, as well as words.",
+  "links": [
+   [
+    "Impro Australia: Schools Challenge",
+    "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
+   ]
+  ],
+  "lim": 3,
+  "ask": "activity",
+  "call": "genre",
+  "senior": 1
+ },
+ {
+  "id": "he-said-she-said",
+  "n": "He Said, She Said",
+  "cat": "theatresports",
+  "time": "Up to 3 minutes",
+  "group": "Groups of 3–5",
+  "size": "s",
+  "eq": "Nothing",
+  "dev": "Accepting offers, physical comedy and narration",
+  "steps": [
+   "Two players act on stage. Two players stand at the side.",
+   "After an actor speaks, a player at the side adds “said the pirate, while juggling” or something like it.",
+   "The actor does exactly that.",
+   "The other actor replies, and the side players add another action."
+  ],
+  "vary": "Use one narrator for both characters.",
+  "y9": "Use the narration to reveal what the character is feeling, as well as what they do.",
+  "links": [
+   [
+    "Impro Australia: Schools Challenge",
+    "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
+   ]
+  ],
+  "lim": 3,
+  "ask": "job",
+  "senior": 1
+ },
+ {
+  "id": "oscar-winning-moment",
+  "n": "Oscar-Winning Moment",
+  "cat": "theatresports",
+  "time": "Up to 3 minutes",
+  "group": "Groups of 3–5",
+  "size": "s",
+  "eq": "A caller",
+  "dev": "Emotional intensity, monologue and commitment",
+  "steps": [
+   "Play an everyday scene.",
+   "When the caller says “Oscar-winning moment” and a name, that character has a big emotional speech.",
+   "Commit completely. Tell us their secret, their struggle or their dream.",
+   "Go back to the normal scene, which now includes what we just learned."
+  ],
+  "vary": "Prepare a first sentence for your big moment.",
+  "y9": "Play it truthfully, with stillness, so the audience stops laughing for a second.",
+  "links": [
+   [
+    "Impro Australia: Schools Challenge",
+    "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
+   ]
+  ],
+  "lim": 3,
+  "ask": "everyday",
+  "call": "oscar",
+  "senior": 1
+ },
+ {
+  "id": "reminiscence",
+  "n": "Reminiscence",
+  "cat": "theatresports",
+  "time": "Up to 3 minutes",
+  "group": "Groups of 3–5",
+  "size": "s",
+  "eq": "Nothing",
+  "dev": "Storytelling, narration, freezing and building on offers",
+  "steps": [
+   "Two characters sit at the side and remember something from their past.",
+   "When they mention a moment, they freeze and the others act it out.",
+   "The actors add something new that the storytellers didn’t say.",
+   "The storytellers explain it and carry on with the story."
+  ],
+  "vary": "Use one storyteller.",
+  "y9": "Let the two storytellers remember it differently.",
+  "links": [
+   [
+    "Impro Australia: Schools Challenge",
+    "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
+   ]
+  ],
+  "lim": 3,
+  "ask": "activity",
+  "senior": 1
+ },
+ {
+  "id": "shakespeare",
+  "n": "Shakespeare",
+  "cat": "theatresports",
+  "time": "Up to 3 minutes",
+  "group": "Groups of 3–5",
+  "size": "s",
+  "eq": "Nothing",
+  "dev": "Heightened language, status, imagery and style",
+  "steps": [
+   "Get a title for a lost Shakespeare play.",
+   "Speak with big comparisons, rich descriptions and strong feelings.",
+   "Use his favourite ideas, such as disguises, feuds, ghosts, storms and mistaken identity.",
+   "Make up your own lines. Adding “eth” to every word doesn’t count."
+  ],
+  "vary": "Speak normally but turn every feeling into a comparison.",
+  "y9": "Finish with a rhyming couplet spoken straight to the audience.",
+  "links": [
+   [
+    "Impro Australia: Schools Challenge",
+    "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
+   ]
+  ],
+  "lim": 3,
+  "ask": "title",
+  "senior": 1
+ },
+ {
+  "id": "time-warp",
+  "n": "Time Warp",
+  "cat": "theatresports",
+  "time": "Up to 3 minutes",
+  "group": "Groups of 3–5",
+  "size": "s",
+  "eq": "A caller",
+  "dev": "Cause and effect, story and adaptability",
+  "steps": [
+   "Play an everyday scene.",
+   "The caller says “Time warp” and a jump, such as “ten years later”. Freeze.",
+   "Start again in that time. Something important has changed since we last saw you.",
+   "Show us the change and let the story grow from it."
+  ],
+  "vary": "Only jump forwards.",
+  "y9": "Jump backwards at the end to show the moment that caused everything.",
+  "links": [
+   [
+    "Impro Australia: Schools Challenge",
+    "https://improaustralia.com.au/theatresports-schools-challenge-tsc/"
+   ]
+  ],
+  "lim": 3,
+  "ask": "everyday",
+  "call": "time",
+  "senior": 1
  }
 ];

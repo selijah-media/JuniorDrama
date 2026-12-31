@@ -20,30 +20,46 @@ function $(s,r){return(r||document).querySelector(s)}
 function all(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
 function ext(u,t){return '<a href="'+e(u)+'" target="_blank" rel="noopener">'+e(t)+' ↗</a>'}
-/* The home page tiles. "full" makes a tile stretch across both columns. */
+/* The four home page tiles */
 var S=[
-{id:"ensemble",i:"people",t:"Ensemble and Teamwork",p:"Connect, cooperate and listen as a group"},
-{id:"focus",i:"target",t:"Focus and Quick Reactions",p:"Sharpen your attention and energy"},
-{id:"imagination",i:"box",t:"Imagination and Mime",p:"Tell stories without words"},
-{id:"improvisation",i:"chat",t:"Improvisation and Character",p:"Accept ideas and build a scene"},
-{id:"tableaux",i:"frame",t:"Physical Theatre and Tableaux",p:"Create strong stage pictures"},
-{id:"more-games",i:"plus",t:"More Drama Games",p:"Evolution, Fruit Salad, Bang! and others"},
-{id:"theatresports",i:"masks",t:"Theatresports Games",p:"25 short improvisation challenges",full:1},
-{id:"toolkit",i:"clock",t:"Game Picker and Timer",p:"Random games, prompt cards and warm-up plans"},
-{id:"sources",i:"book",t:"Videos, Websites and Sources",p:"Where everything on this site comes from"},
-{id:"extension",i:"star",t:"Extension Task",p:"Extra work to stretch your drama skills",full:1}];
-var me=S.filter(function(s){return s.id===P.id})[0];
+{id:"toolkit",i:"clock",t:"Game Picker and Timer",p:"Find a game, deal prompt cards and time your scene"},
+{id:"theatresports",i:"masks",t:"Theatresports",p:"Play, time and score 1, 2 and 3 minute games"},
+{id:"extension",i:"star",t:"Extension Tasks",p:"Scripts, design, mime, musicals and more"},
+{id:"sources",i:"book",t:"Videos, Sites and Sources",p:"Where everything on this site comes from"}];
+/* The six game categories, shown as buttons along the bottom of the game picker page */
+var CATS=[
+{id:"ensemble",i:"people",t:"Ensemble and Teamwork"},
+{id:"focus",i:"target",t:"Focus and Quick Reactions"},
+{id:"imagination",i:"box",t:"Imagination and Mime"},
+{id:"improvisation",i:"chat",t:"Improvisation and Character"},
+{id:"tableaux",i:"frame",t:"Physical Theatre and Tableaux"},
+{id:"more-games",i:"plus",t:"More Drama Games"}];
+var me=S.filter(function(s){return s.id===P.id})[0],LOOK=window.LOOK||1;
+function gameLink(g){return g.cat==="theatresports"?"theatresports.html#play/"+g.id:"toolkit.html#"+g.cat+"/"+g.id}
+function calm(){return window.matchMedia("(prefers-reduced-motion:reduce)").matches}
 function shell(cls,inner){
- root.innerHTML='<a class="skip" href="#main">Skip to content</a><header class="bar"><a class="brand" href="index.html"><i>DRAMA</i>Junior Drama</a>'+(me?'<a class="btn hm" href="index.html">Home</a>':'')+'<button class="btn ghost" id="mb" aria-haspopup="true" aria-expanded="false">☰ Menu</button></header><main class="'+cls+'" id="main">'+(me?'<div class="ph"><span class="ic">'+ic(me.i,22)+'</span><h1>'+e(me.t)+'</h1><p class="lead">'+e(P.lead||me.p)+'</p></div>':'')+inner+'</main>';
+ root.innerHTML='<a class="skip" href="#main">Skip to content</a><header class="bar"><a class="brand" href="index.html"><i>DRAMA</i>Junior Drama</a>'+(me?'<h1 class="bt">'+e(me.t)+'</h1><a class="btn hm" href="index.html">Home</a>':'')+'<button class="btn ghost" id="mb" aria-haspopup="true" aria-expanded="false">☰ Menu</button></header><main class="'+cls+'" id="main">'+inner+'</main>';
  $("#mb").onclick=openMenu;
+ if(window.LOOK_PICKER){
+  var d=document.createElement("div");d.className="lookbar";
+  d.innerHTML='<b>Preview a look</b>'+["Opening Night","Comic Book","Game Show"].map(function(n,k){return'<button data-l="'+(k+1)+'"'+(LOOK===k+1?' class="on" aria-pressed="true"':' aria-pressed="false"')+'>'+(k+1)+'. '+n+'</button>'}).join("");
+  root.appendChild(d);all("button",d).forEach(function(b){b.onclick=function(){try{localStorage.setItem("jd-look",b.getAttribute("data-l"))}catch(x){}location.search="?look="+b.getAttribute("data-l")}});
+ }
 }
+/* carry a previewed look from page to page */
+document.addEventListener("click",function(ev){
+ var a=ev.target.closest&&ev.target.closest("a[href]"),h=a&&a.getAttribute("href");
+ if(!a||!window.LOOK_PICKER||!/^[a-z-]+\.html/.test(h)||h.indexOf("?")>0)return;
+ a.setAttribute("href",h.replace(".html",".html?look="+LOOK));
+},true);
 function openMenu(){
  var w=document.createElement("div"),b=$("#mb");
- w.innerHTML='<div class="scrim"></div><nav class="menu" aria-label="All sections"><div class="mh"><b>Go to</b><button class="btn">Close</button></div><div class="mg"><a class="home" href="index.html">'+ic("home",20)+'Home</a>'+S.map(function(s){return'<a href="'+s.id+'.html">'+ic(s.i,20)+e(s.t)+'</a>'}).join("")+'</div></nav>';
+ function l(h,i,t,c){return'<a'+(c?' class="'+c+'"':'')+' href="'+h+'">'+ic(i,20)+e(t)+'</a>'}
+ w.innerHTML='<div class="scrim"></div><nav class="menu" aria-label="All sections"><div class="mh"><b>Go to</b><button class="btn">Close</button></div><div class="mg">'+l("index.html","home","Home","home")+S.map(function(s){return l(s.id+".html",s.i,s.t)}).join("")+'</div><p class="mt">Games by category</p><div class="mg">'+CATS.map(function(s){return l("toolkit.html#"+s.id,s.i,s.t)}).join("")+'</div></nav>';
  document.body.appendChild(w);b.setAttribute("aria-expanded","true");
  function close(){w.remove();b.setAttribute("aria-expanded","false");document.removeEventListener("keydown",k);b.focus()}
  function k(ev){if(ev.key==="Escape")close()}
- document.addEventListener("keydown",k);$(".scrim",w).onclick=close;$(".mh button",w).onclick=close;$(".mh button",w).focus();
+ document.addEventListener("keydown",k);w.onclick=function(ev){if(ev.target.closest("a"))setTimeout(close,0)};$(".scrim",w).onclick=close;$(".mh button",w).onclick=close;$(".mh button",w).focus();
 }
 /* YouTube: the player only loads after a click */
 function ytid(v){var m=String(v||"").match(/(?:v=|youtu\.be\/|embed\/|shorts\/|^)([\w-]{11})(?:[?&#]|$)/);return m?m[1]:""}
@@ -53,82 +69,235 @@ document.addEventListener("click",function(ev){
  b.parentNode.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+b.getAttribute("data-yt")+'?autoplay=1&rel=0" title="Video player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
 });
 /* list on the left, item on the right; the web address remembers the item */
-function library(items,render,badge){
- shell("fit",'<div class="lib"><nav class="list" aria-label="'+e(me.t)+'">'+items.map(function(g,n){return'<a class="li" href="#'+e(g.id)+'"><span class="k">'+(n+1)+'</span>'+e(g.n)+(badge(g)?'<span class="v" title="Has a video">'+ic("play",18)+'</span>':'')+'</a>'}).join("")+'</nav><section class="game" aria-live="polite"></section></div>');
- var box=$(".game");
- function show(first){
-  var h=decodeURIComponent(location.hash.slice(1)),n=0;items.forEach(function(g,k){if(g.id===h)n=k});
-  all(".li").forEach(function(a,k){a.classList.toggle("on",k===n);if(k===n){a.setAttribute("aria-current","true");var l=$(".list");if(a.offsetTop<l.scrollTop||a.offsetTop+40>l.scrollTop+l.clientHeight)l.scrollTop=a.offsetTop-60}else a.removeAttribute("aria-current")});
-  box.innerHTML=render(items[n]);
-  var f=$("[data-full]",box);if(f){if(!box.requestFullscreen)f.hidden=true;f.onclick=function(){document.fullscreenElement?document.exitFullscreen():box.requestFullscreen()}}
-  var p=$("[data-print]",box);if(p)p.onclick=function(){window.print()};
-  if(!first&&window.innerWidth<=900)box.scrollIntoView();
+function library(host,items,render,badge,prefix,label){
+ var last="";
+ host.innerHTML='<div class="lib"><nav class="list" aria-label="'+e(label)+'">'+items.map(function(g,n){var h=g.group&&g.group!==last&&g.grouped?'<p class="lg">'+e(last=g.group)+'</p>':'';return h+'<a class="li" href="#'+e(prefix+g.id)+'"><span class="k">'+(n+1)+'</span><span>'+e(g.n)+'</span>'+(badge(g)?'<span class="v" title="Has a video">'+ic("play",18)+'</span>':'')+'</a>'}).join("")+'</nav><section class="game" aria-live="polite"></section></div>';
+ var box=$(".game",host),first=true;
+ return function(h){
+  var n=0;items.forEach(function(g,k){if(g.id===h)n=k});
+  all(".li",host).forEach(function(a,k){a.classList.toggle("on",k===n);if(k===n){a.setAttribute("aria-current","true");var l=$(".list",host);if(a.offsetTop<l.scrollTop||a.offsetTop+40>l.scrollTop+l.clientHeight)l.scrollTop=a.offsetTop-60}else a.removeAttribute("aria-current")});
+  box.innerHTML=render(items[n]);wire(box);
+  if(!(first&&!h)&&window.innerWidth<=900)box.scrollIntoView();first=false;
+ };
+}
+function full(b,el){if(!el.requestFullscreen){b.hidden=true;return}b.onclick=function(){document.fullscreenElement?document.exitFullscreen():el.requestFullscreen()}}
+function wire(box){
+ var f=$("[data-full]",box);if(f)full(f,box);
+ all("[data-big]",box).forEach(function(b){full(b,b.closest(".dc"))});
+ var p=$("[data-print]",box);if(p)p.onclick=function(){window.print()};
+ all(".show",box).forEach(slideshow);
+}
+/* slideshow: slides are stored ten to a picture */
+function slideshow(el){
+ var n=+el.getAttribute("data-n"),src=el.getAttribute("data-src"),V=JSON.parse(el.getAttribute("data-v")||"{}"),i=1,im=$("img",el),wd=$(".win",el),sel=$("select",el);
+ function go(k){
+  i=Math.max(1,Math.min(n,k));var sheet=Math.floor((i-1)/10),count=Math.min(10,n-sheet*10),u=src+"-"+(sheet+1)+".webp";
+  var f=$("iframe",wd);if(f)f.remove();
+  if(im.getAttribute("src")!==u)im.src=u;im.alt="Slide "+i+" of "+n+". Open the PDF for the text.";
+  im.style.transform="translateY(-"+((i-1)%10)*100/count+"%)";sel.value=i;
+  $(".pv",el).disabled=i===1;$(".nx",el).disabled=i===n;var p=$(".pvid",el);p.hidden=!V[i];
  }
- window.addEventListener("hashchange",function(){show()});show(!location.hash);
+ for(var k=1,h="";k<=n;k++)h+='<option value="'+k+'">Slide '+k+' of '+n+(V[k]?' (video)':'')+'</option>';sel.innerHTML=h;
+ $(".pv",el).onclick=function(){go(i-1)};$(".nx",el).onclick=function(){go(i+1)};sel.onchange=function(){go(+sel.value)};
+ el.onkeydown=function(ev){if(ev.target===sel)return;if(ev.key==="ArrowRight")go(i+1);if(ev.key==="ArrowLeft")go(i-1)};
+ $(".pvid",el).onclick=function(){var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+V[i]+"?autoplay=1&rel=0";f.title="Video for slide "+i;f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";wd.appendChild(f);this.hidden=true};
+ go(1);
+}
+/* one countdown clock for the whole site */
+function Clock(o){
+ var left=o.secs,set=o.secs,end=0,run=false,tick,pre=0,ac,rang,half;
+ function tone(f,d,l,t){if(!ac)return;var a=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+d;a.type=t||"sine";a.frequency.value=f;a.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.28,n+.02);g.gain.exponentialRampToValueAtTime(.0001,n+l);a.start(n);a.stop(n+l)}
+ var snd={bell:function(){[0,.35,.7].forEach(function(d){tone(880,d,.3)})},whistle:function(){for(var k=0;k<9;k++)tone(k%2?2300:2050,k*.05,.08,"triangle")},tick:function(){tone(520,0,.12)}};
+ function st(){return{left:Math.ceil(left),run:run,pre:pre,done:left<=0,set:set}}
+ function draw(ev){o.draw(st(),ev)}
+ function stop(){run=false;pre=0;clearInterval(tick)}
+ function count(){
+  run=true;pre=0;end=Date.now()+left*1000;clearInterval(tick);
+  tick=setInterval(function(){left=Math.max(0,(end-Date.now())/1000);var ev="";
+   if(o.cues&&!half&&set>=120&&left<=set/2&&left>0){half=1;ev="half";snd.tick()}
+   var b=set>=60?20:10;if(o.cues&&!rang&&left<=b&&left>0){rang=1;ev="bell";snd.bell()}
+   if(left<=0){stop();o.cues?snd.whistle():snd.bell();ev="end"}draw(ev)},100);
+ }
+ var me={
+ toggle:function(){
+  if(run||pre){stop();draw();return}
+  var A=window.AudioContext||window.webkitAudioContext;if(A&&!ac)ac=new A();
+  if(left<=0)me.set(set);
+  if(o.cues&&left===set){pre=5;draw("pre");snd.tick();tick=setInterval(function(){pre--;if(pre>0){snd.tick();draw("pre")}else{snd.whistle();count();draw("go")}},1000)}
+  else{count();draw()}
+ },
+ set:function(s){stop();set=left=s;rang=half=0;draw("reset")},reset:function(){me.set(set)},
+ kill:function(){stop();if(ac)ac.close();ac=null}};
+ return me;
+}
+function mmss(s){return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
+function confetti(){
+ if(calm())return;var w=document.createElement("div");w.className="conf";w.setAttribute("aria-hidden","true");
+ for(var k=0,h="";k<70;k++)h+='<i style="left:'+Math.random()*100+'%;background:'+pick(["#f6c852","#4698d1","#e8453c","#38b27b","#a45de0","#ff7ab6"])+';animation-delay:'+Math.random()*.7+'s;transform:rotate('+Math.random()*360+'deg)"></i>';
+ w.innerHTML=h;(document.fullscreenElement||document.body).appendChild(w);setTimeout(function(){w.remove()},4200);
 }
 function gameCard(g){
  var v=g.video,links=g.links||[];
  return '<div class="gb"><h2>'+e(g.n)+'</h2><button class="btn blue" data-full>Full screen</button><button class="btn blue" data-print>Print</button></div><div class="gs"><p class="facts"><span><b>Time</b> '+e(g.time)+'</span><span><b>Group</b> '+e(g.group)+'</span><span><b>You need</b> '+e(g.eq)+'</span></p><p class="dev">Builds: '+e(g.dev)+'</p><div class="cols'+(v?'':' one')+'"><div><h3>How to play</h3><ol class="steps">'+g.steps.map(function(s){return'<li>'+e(s)+'</li>'}).join("")+'</ol><div class="box"><h3>Change it up</h3><p>'+e(g.vary)+'</p></div><div class="box y"><h3>Year 9 challenge</h3><p>'+e(g.y9)+'</p></div></div><div>'+(v?vid(v.id,v.t,v.by)+(v.note?'<p class="vc">'+e(v.note)+'</p>':''):'')+'<div class="box"><h3>Reflect</h3><p>What did the group do well? Which drama skill did you use? What would improve the next round?</p></div>'+(links.length?'<div class="see"><b>Read more</b><ul>'+links.map(function(l){return'<li>'+ext(l[1],l[0])+'</li>'}).join("")+'</ul></div>':'')+'</div></div></div>';
 }
 /* ---------- pages ---------- */
+/* home: each look has its own stage dressing around the same four links */
+function homeTile(s,k){return'<a class="tile t'+(k+1)+'" href="'+s.id+'.html"><span class="ti">'+ic(s.i,48)+'</span><span class="tt"><h2>'+e(s.t)+'</h2><p>'+e(s.p)+'</p></span><span class="go" aria-hidden="true"></span></a>'}
 var pages={
-home:function(){shell("fit",'<div class="hero"><h1>Choose a section</h1><p>Tap a tile to begin.</p></div><div class="home">'+S.map(function(s){return'<a class="tile'+(s.full?' full':'')+'" href="'+s.id+'.html"><span class="ti">'+ic(s.i)+'</span><span class="tt"><h2>'+e(s.t)+'</h2><p>'+e(s.p)+'</p></span><span class="go" aria-hidden="true">›</span></a>'}).join("")+'</div>')},
-games:function(){library(G.filter(function(g){return g.cat===P.id}),gameCard,function(g){return g.video})},
+home:function(){
+ var dress={
+ 1:'<div class="marq"><div class="bulbs"><h1><small>Now showing</small>Junior Drama</h1></div></div>',
+ 2:'<h1 class="ct"><span>Junior</span> <span>Drama!</span></h1>',
+ 3:'<div class="gst"><h1>Junior Drama</h1><p>Hit a buzzer to start</p></div>'};
+ shell("fit homepage",'<div class="deco" aria-hidden="true"></div>'+dress[LOOK]+'<div class="home">'+S.map(homeTile).join("")+'</div>');
+},
+/* ---------- Theatresports: made for a classroom screen ---------- */
+theatresports:function(){
+ var TG=G.filter(function(g){return g.cat==="theatresports"}),T=window.TS,A=T.asks,mins=1,sen=false,cur=null,clk,store="jd-theatresports";
+ var R={teams:[{n:"Team 1",s:[]},{n:"Team 2",s:[]}],cur:0};
+ try{var o=JSON.parse(localStorage.getItem(store));if(o&&o.teams&&o.teams.length)R=o}catch(x){}
+ function save(){try{localStorage.setItem(store,JSON.stringify(R))}catch(x){}}
+ function some(a,n){var c=a.slice(),r=[];while(r.length<n&&c.length)r.push(c.splice(Math.floor(Math.random()*c.length),1)[0]);return r}
+ function ask(k){
+  if(k==="lines"){var l=pick(A.lines);return["First: “"+l[0]+"”","Last: “"+l[1]+"”"]}
+  if(k==="storygenre")return[pick(A.stories),"as a "+pick(T.genres)];
+  if(k==="emotions2"){var p=pick(T.opposites);return[cap(pick(A.activity)),p[0]+" and "+p[1]]}
+  if(k==="emotions4")return[cap(pick(A.activity)),some(T.emotions,4).join(", ")];
+  if(k==="animals")return[cap(pick(A.activity)),some(A.animals,4).join(", ")];
+  if(k==="faces")return[cap(pick(A.activity)),some(A.faces,3).join(", ")];
+  return[cap(pick(A[k]||A.activity))]}
+ function low(x){return x.charAt(0).toLowerCase()+x.slice(1)}
+ function cap(x){return x.charAt(0).toUpperCase()+x.slice(1)}
+ var cueN=0,CUE={
+  change:function(){return cueN%2?"Change!":"Continue"},swap:function(){return"Character swap!"},number:function(){return pick([1,2,3,4,5,6,7,8])+" words"},
+  emotion:function(){return cap(pick(T.emotions))},genre:function(){return cap(pick(T.genres))},era:function(){return cap(pick(T.eras))},time:function(){return cap(pick(T.times))},
+  sing:function(){return"Sing about it!"},oscar:function(){return"Oscar-winning moment!"},view:function(){return pick(["Player one’s view","Player two’s view","Player three’s view"])}};
+ var tabs=[["choose","Choose a game"],["play","Play"],["score","Score"],["how","How it works"]];
+ shell("fit ts",'<div class="stabs">'+tabs.map(function(t){return'<button data-t="'+t[0]+'">'+t[1]+'</button>'}).join("")+'<button class="fs" data-fs>Full screen</button></div><div class="pane"></div>');
+ var pane=$(".pane");full($("[data-fs]"),$("#main"));
+ function tot(t){return t.s.reduce(function(a,x){return a+x.v},0)}
+ var V={
+ choose:function(){
+  function n(m){return TG.filter(function(g){return(!m||g.lim===m)&&(sen||!g.senior)}).length}
+  function draw(){
+   var L=TG.filter(function(g){return(!mins||g.lim===mins)&&(sen||!g.senior)}).sort(function(a,b){return a.lim-b.lim||a.n.localeCompare(b.n)});
+   pane.innerHTML='<div class="tsc"><div class="mins" role="group" aria-label="Time limit">'+[1,2,3,0].map(function(m){return'<button data-m="'+m+'" class="'+(m===mins?'on':'')+'" aria-pressed="'+(m===mins)+'"><b>'+(m||'All')+'</b><span>'+(m?(m>1?'minutes':'minute'):'games')+'<small>'+n(m)+' games</small></span></button>'}).join("")+'</div><div class="tsr"><button class="btn line" id="sen" aria-pressed="'+sen+'">'+(sen?'✓ ':'+ ')+'Year 9 and 10 games</button><button class="btn" id="any">Surprise us</button></div><div class="tsg">'+L.map(function(g){return'<a class="tg m'+g.lim+'" href="#play/'+g.id+'"><span class="mn">'+g.lim+'<small>min</small></span><span><b>'+e(g.n)+'</b><small>Ask for '+e(low(T.labels[g.ask]))+(g.senior?' · Year 9+':'')+'</small></span></a>'}).join("")+'</div></div>';
+   all("[data-m]").forEach(function(b){b.onclick=function(){mins=+b.getAttribute("data-m");draw();$('[data-m="'+mins+'"]').focus()}});
+   $("#sen").onclick=function(){sen=!sen;draw();$("#sen").focus()};$("#any").onclick=function(){location.hash="play/"+pick(L).id};
+  }draw();
+ },
+ play:function(id){
+  var g=TG.filter(function(x){return x.id===id})[0]||cur||pick(TG.filter(function(x){return!x.senior}));cur=g;cueN=0;
+  pane.innerHTML='<div class="tsp"><div class="tl"><h2>'+e(g.n)+'</h2><p class="facts"><span><b>'+e(g.time)+'</b></span><span>'+e(g.group)+'</span>'+(g.eq!=="Nothing"?'<span>You need: '+e(g.eq.charAt(0).toLowerCase()+g.eq.slice(1))+'</span>':'')+'</p><ol class="steps">'+g.steps.map(function(s){return'<li>'+e(s)+'</li>'}).join("")+'</ol><details><summary>Change it up</summary><p>'+e(g.vary)+'</p></details><details><summary>Year 9 challenge</summary><p>'+e(g.y9)+'</p></details>'+(g.video?'<details class="vd"><summary>Watch an example</summary>'+vid(g.video.id,g.video.t,g.video.by)+(g.video.note?'<p class="vc">'+e(g.video.note)+'</p>':'')+'</details>':'')+'</div><div class="tr"><div class="askb"><small>Ask the audience for '+e(low(T.labels[g.ask]))+', or use this one</small><div id="ask" aria-live="polite"></div><button class="btn" id="na">New suggestion</button></div><div class="clk"><div class="msg" aria-live="assertive"></div><div class="clock" role="timer"></div><div class="row"><button class="btn go" id="go">Start</button><button class="btn line" id="rs">Reset</button></div><div class="row sm">'+[[30,"30 sec"],[60,"1 min"],[120,"2 min"],[180,"3 min"]].map(function(x){return'<button class="btn line" data-s="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div></div>'+(g.call?'<button class="callb" id="cb"><small>Tap for the next call</small><b>Ready</b></button>':'')+'<a class="btn big" id="sc" href="#score">Score this scene</a></div></div>';
+  function na(){$("#ask").innerHTML=ask(g.ask).map(function(x){return'<b>'+e(x)+'</b>'}).join("")}na();$("#na").onclick=na;
+  if(g.call)$("#cb").onclick=function(){cueN++;var b=$("b",this),t;for(var k=0;k<6;k++){t=CUE[g.call]();if(t!==b.textContent)break}b.textContent=t;this.classList.remove("pop");void this.offsetWidth;this.classList.add("pop")};
+  var mt;function msg(t,c,ms){var m=$(".msg");m.textContent=t;m.className="msg"+(c?" "+c:"");clearTimeout(mt);if(ms)mt=setTimeout(function(){if(m.isConnected){m.textContent="";m.className="msg"}},ms)}
+  clk=Clock({secs:g.lim*60,cues:true,draw:function(s,ev){
+   $(".clock").textContent=s.pre||mmss(s.left);$(".clock").className="clock"+(s.pre?" pre":s.left<=(s.set>=60?20:10)?" end":"");
+   $("#go").textContent=s.run?"Pause":s.pre?"Cancel":s.done?"Play again":"Start";
+   all("[data-s]").forEach(function(b){b.classList.toggle("on",+b.getAttribute("data-s")===s.set)});
+   if(ev==="pre")msg("Get ready","");if(ev==="go")msg("Go!","hot",1500);if(ev==="half")msg("Halfway!","hot",3000);if(ev==="bell")msg((s.set>=60?20:10)+" seconds left!","hot",4000);if(ev==="end")msg("And… scene!","hot");if(ev==="reset"||(!ev&&!s.run&&!s.pre))msg("");
+   $("#sc").classList.toggle("glow",s.done)}});
+  clk.set(g.lim*60);$("#go").onclick=clk.toggle;$("#rs").onclick=clk.reset;all("[data-s]").forEach(function(b){b.onclick=function(){clk.set(+b.getAttribute("data-s"))}});
+ },
+ score:function(){
+  var sel={},pen=0,arm=0;
+  function sum(){return T.criteria.reduce(function(a,c){return a+(sel[c.id]||0)},0)}
+  function draw(){
+   var done=T.criteria.every(function(c){return sel[c.id]}),v=Math.max(0,sum()-pen),lead=Math.max.apply(null,R.teams.map(tot));
+   pane.innerHTML='<div class="tss"><div class="rub"><div class="who"><span>Scoring</span>'+R.teams.map(function(t,k){return'<button class="'+(k===R.cur?'on':'')+'" aria-pressed="'+(k===R.cur)+'" data-w="'+k+'">'+e(t.n)+'</button>'}).join("")+(cur?'<em>'+e(cur.n)+'</em>':'')+'</div>'+T.criteria.map(function(c){return'<div class="cr" role="group" aria-label="'+c.n+'"><div class="cn"><b>'+c.n+'</b><small>'+c.q+'</small></div>'+c.l.map(function(x,k){return'<button data-c="'+c.id+'" data-v="'+(k+1)+'" class="lv l'+(k+1)+((sel[c.id]||0)===k+1?' on':'')+'" aria-pressed="'+(sel[c.id]===k+1)+'"><b>'+(k+1)+'</b><span>'+e(x)+'</span></button>'}).join("")+'</div>'}).join("")+'<div class="sum"><div class="pen"><span>Missed what the game asked for?</span>'+[0,1,2].map(function(k){return'<button class="btn line'+(pen===k?' on':'')+'" aria-pressed="'+(pen===k)+'" data-p="'+k+'">'+(k?'−'+k:'No')+'</button>'}).join("")+'</div><div class="tally" aria-live="polite"><b>'+v+'</b><span>out of 15</span></div><button class="btn big" id="add"'+(done?'':' disabled')+'>'+(done?'Add to '+e(R.teams[R.cur].n):'Choose a score in each row')+'</button></div></div><div class="brd"><h2>Scoreboard</h2><ul>'+R.teams.map(function(t,k){return'<li class="'+(lead&&tot(t)===lead?'lead':'')+'"><input aria-label="Name of team '+(k+1)+'" maxlength="22" data-n="'+k+'" value="'+e(t.n)+'"><b>'+tot(t)+'</b><small>'+(t.s.length?t.s.map(function(x){return x.v}).join(" + "):'No scores yet')+'</small></li>'}).join("")+'</ul><div class="row"><button class="btn line" id="tp"'+(R.teams.length>7?' disabled':'')+'>Add a team</button><button class="btn line" id="tm"'+(R.teams.length<3?' disabled':'')+'>Remove last</button><button class="btn line" id="un"'+(R.last==null?' disabled':'')+'>Undo score</button></div><button class="btn big" id="win"'+(lead?'':' disabled')+'>Announce the winner</button><button class="btn line" id="new">Start a new match</button></div></div>';
+   all("[data-w]").forEach(function(b){b.onclick=function(){R.cur=+b.getAttribute("data-w");save();draw()}});
+   all(".lv").forEach(function(b){b.onclick=function(){var c=b.getAttribute("data-c"),v=+b.getAttribute("data-v");sel[c]=sel[c]===v?0:v;draw();$('.lv[data-c="'+c+'"][data-v="'+v+'"]').focus()}});
+   all("[data-p]").forEach(function(b){b.onclick=function(){pen=+b.getAttribute("data-p");draw()}});
+   all("[data-n]").forEach(function(i){i.onchange=function(){R.teams[+i.getAttribute("data-n")].n=i.value.trim()||"Team "+(+i.getAttribute("data-n")+1);save();draw()}});
+   $("#add").onclick=function(){R.teams[R.cur].s.push({v:v,g:cur?cur.n:""});R.last=R.cur;R.cur=(R.cur+1)%R.teams.length;sel={};pen=0;save();draw()};
+   $("#un").onclick=function(){R.teams[R.last].s.pop();R.cur=R.last;R.last=null;save();draw()};
+   $("#tp").onclick=function(){R.teams.push({n:"Team "+(R.teams.length+1),s:[]});save();draw()};
+   $("#tm").onclick=function(){
+    var t=R.teams[R.teams.length-1];if(t.s.length&&this.getAttribute("data-a")!=="1"){this.setAttribute("data-a","1");this.textContent="Tap again to remove "+t.n;return}
+    R.teams.pop();if(R.cur>=R.teams.length)R.cur=0;R.last=null;save();draw()};
+   $("#new").onclick=function(){if(!arm){arm=1;this.textContent="Tap again to clear all scores";return}R.teams.forEach(function(t){t.s=[]});R.cur=0;R.last=null;arm=0;sel={};pen=0;save();draw()};
+   $("#win").onclick=function(){
+    var W=R.teams.filter(function(t){return tot(t)===lead}).map(function(t){return t.n}),d=document.createElement("div");d.className="winner";d.setAttribute("role","dialog");d.setAttribute("aria-label","Winner");
+    d.innerHTML='<div><small>'+(W.length>1?'It’s a tie!':'The winner is')+'</small><h2>'+e(W.join(" and "))+'</h2><p>'+lead+' points</p><button class="btn big">Back to the scoreboard</button></div>';
+    $("#main").appendChild(d);confetti();var b=$("button",d);b.focus();b.onclick=function(){d.remove();$("#win").focus()};d.onkeydown=function(ev){if(ev.key==="Escape")b.click()}};
+  }draw();
+ },
+ how:function(){pane.innerHTML='<div class="howto"><div><h2>Running a match</h2><ol class="steps">'+T.host.map(function(x){return'<li>'+e(x)+'</li>'}).join("")+'</ol><h2>What judges look for</h2><div class="jl">'+T.criteria.map(function(c){return'<div class="box"><h3>'+c.n+'</h3><ul>'+c.look.map(function(x){return'<li>'+e(x)+'</li>'}).join("")+'</ul></div>'}).join("")+'</div></div><div><h2>Tips for players</h2><ul class="tips">'+T.tips.map(function(t){return'<li><b>'+e(t[0])+'</b> '+e(t[1])+'</li>'}).join("")+'</ul><div class="box cite"><h3>Source</h3><p>Time limits, games and judging areas are adapted from: Impro Australia. (2018). <i>Theatresports® Schools Challenge 2018 handbook</i> (compiled by J. Williams). '+ext("https://improaustralia.com.au/","improaustralia.com.au")+'</p><p>Theatresports® was created by Keith Johnstone and is licensed by the International Theatresports Institute. This page is a classroom resource and is not an official Theatresports event.</p></div></div></div>'}};
+ function show(){
+  var h=decodeURIComponent(location.hash.slice(1)).split("/"),t=h[0],id=h[1];
+  if(!V[t]){id=t;t=TG.some(function(g){return g.id===id})?"play":"choose"}
+  if(clk){clk.kill();clk=null}
+  all(".stabs [data-t]").forEach(function(b){var on=b.getAttribute("data-t")===t;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+  pane.scrollTop=0;V[t](id);
+ }
+ all(".stabs [data-t]").forEach(function(b){b.onclick=function(){location.hash=b.getAttribute("data-t")}});
+ window.addEventListener("hashchange",show);show();
+},
 extension:function(){
  var T=window.EXTENSION_TASKS;
  if(!T||!T.length){shell("fit",'<div class="pane"><div class="empty"><span class="ti">'+ic("star",38)+'</span><h2>'+(T?'Extension tasks are on their way':'This page needs a quick fix')+'</h2><p>'+(T?'Your teacher will add extra work here. Until then, try a Year 9 challenge on any game.':'There is a typing mistake in the file js/extension-tasks.js. Check for a missing comma or quote mark.')+'</p><p><a class="btn" href="toolkit.html">Pick a random game</a></p></div></div>');return}
- T=T.map(function(t,k){return{id:"task-"+(k+1),n:t.title||"Task "+(k+1),t:t}});
- library(T,function(x){
+ var used={};
+ T=T.map(function(t,k){var id=String(t.title||"task-"+(k+1)).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"task-"+(k+1);if(used[id])id+="-"+(k+1);used[id]=1;return{id:id,n:t.title||"Task "+(k+1),group:t.group||"More tasks",grouped:1,t:t,o:k}});
+ var order=[];T.forEach(function(t){if(order.indexOf(t.group)<0)order.push(t.group)});
+ T.sort(function(a,b){return order.indexOf(a.group)-order.indexOf(b.group)||a.o-b.o});
+ function src(a){return /^https?:/.test(a)?a:"media/extension/"+String(a).split("/").map(encodeURIComponent).join("/")}
+ function doc(a){
+  var f=a.file||a.write||"",v=a.view,body="",b='';
+  if(a.slides)body='<div class="show" tabindex="0" data-n="'+a.slides+'" data-src="'+e(src(v))+'" data-v="'+e(JSON.stringify(a.videos||{}))+'"><div class="win"><img alt=""></div><div class="sc"><button class="btn pv">‹ Back</button><select aria-label="Go to slide"></select><button class="btn nx">Next ›</button><button class="btn blue pvid" hidden>▶ Play the video</button></div></div>';
+  else if(/\.mp4$/i.test(f))body='<video controls preload="metadata" src="'+e(src(f))+'"></video>';
+  else if(v||/\.(png|jpe?g|gif|webp)$/i.test(f))body='<img src="'+e(src(v||f))+'" alt="'+e(a.name)+'. Open the file below for the text." loading="lazy">';
+  else if(/\.pdf$/i.test(f))body='<iframe title="'+e(a.name)+'" src="'+e(src(f))+'"></iframe>';
+  else body='<p class="nov">Use the button to open this file.</p>';
+  if(a.write)b+='<a class="btn" download href="'+e(src(a.write))+'">↓ Download to write in (Word)</a>';
+  if(a.file)b+='<a class="btn '+(a.write?'line':'')+'" target="_blank" rel="noopener" href="'+e(src(a.file))+'">'+(/\.pdf$/i.test(f)?'Open PDF':/\.mp4$/i.test(f)?'Open video':'Open file')+'</a>';
+  return'<section class="dc'+(a.slides||/\.mp4$/i.test(f)?' wide':'')+'"><header><h3>'+e(a.name)+'</h3><button class="btn line" data-big>Bigger</button></header><div class="dv">'+body+'</div><footer>'+b+'</footer></section>'}
+ shell("fit",'<div class="host"></div>');
+ var show=library($(".host"),T,function(x){
   var t=x.t,f=(t.files||[]).map(function(a){return typeof a==="string"?{name:a,file:a}:a}),L=t.links||[],y=ytid(t.video);
-  function src(a){return /^https?:/.test(a.file)?a.file:"media/extension/"+a.file.split("/").map(encodeURIComponent).join("/")}
-  var pdf=f.filter(function(a){return/\.pdf$/i.test(a.file)})[0],im=f.filter(function(a){return/\.(png|jpe?g|gif|webp)$/i.test(a.file)}),mv=f.filter(function(a){return/\.mp4$/i.test(a.file)});
-  return '<div class="gb"><h2>'+e(x.n)+'</h2><button class="btn blue" data-full>Full screen</button></div><div class="gs">'+(t.about?'<p>'+e(t.about)+'</p>':'')+((t.steps||[]).length?'<h3>What to do</h3><ol class="steps">'+t.steps.map(function(s){return'<li>'+e(s)+'</li>'}).join("")+'</ol>':'')+(f.length?'<div class="frow">'+f.map(function(a){return'<a class="btn" href="'+e(src(a))+'" target="_blank" rel="noopener">Open '+e(a.name)+'</a>'}).join("")+'</div>':'')+(L.length?'<div class="see"><b>Websites</b><ul>'+L.map(function(a){return'<li>'+ext(a.url,a.name||a.url)+'</li>'}).join("")+'</ul></div><br>':'')+(y?'<div style="max-width:760px">'+vid(y,x.n)+'</div>':'')+mv.map(function(a){return'<video controls preload="metadata" style="width:100%;max-width:760px" src="'+e(src(a))+'"></video>'}).join("")+im.map(function(a){return'<img style="max-width:100%;border-radius:10px" src="'+e(src(a))+'" alt="'+e(a.name)+'">'}).join("")+(pdf&&window.innerWidth>900?'<iframe class="pdf" title="'+e(pdf.name)+'" src="'+e(src(pdf))+'"></iframe>':'')+'</div>';
- },function(x){return ytid(x.t.video)});
+  return'<div class="gb"><h2>'+e(x.n)+'</h2><button class="btn blue" data-full>Full screen</button></div><div class="gs ex">'+(t.about?'<p class="abt">'+e(t.about)+'</p>':'')+((t.steps||[]).length?'<h3>What to do</h3><ol class="steps">'+t.steps.map(function(s){return'<li>'+e(s)+'</li>'}).join("")+'</ol>':'')+(L.length?'<p class="lk">'+L.map(function(a){return ext(a.url,a.name||a.url)}).join("")+'</p>':'')+'<div class="docs n'+Math.min(2,f.length+(y?1:0))+'">'+f.map(doc).join("")+(y?'<section class="dc wide"><header><h3>Watch</h3></header><div class="dv pad">'+vid(y,t.videoName||x.n)+'</div></section>':'')+'</div></div>';
+ },function(x){return ytid(x.t.video)||(x.t.files||[]).some(function(f){return f.videos||/mp4$/.test(f.file||"")})},"","Extension tasks");
+ function go(){show(decodeURIComponent(location.hash.slice(1)))}window.addEventListener("hashchange",go);go();
 },
 toolkit:function(){
  var tabs=[["picker","Game picker"],["prompts","Prompt cards"],["timer","Timer"],["plans","Warm-up plans"]];
- shell("fit",'<div class="stabs">'+tabs.map(function(t){return'<button data-t="'+t[0]+'">'+t[1]+'</button>'}).join("")+'</div><div class="pane"></div>');
- var pane=$(".pane"),K=window.TOOLKIT,tick,clr;
+ shell("fit tk",'<div class="stabs">'+tabs.map(function(t){return'<button data-t="'+t[0]+'">'+t[1]+'</button>'}).join("")+'</div><div class="pane"></div><nav class="cats" aria-label="Game categories">'+CATS.map(function(c){return'<a href="#'+c.id+'" data-t="'+c.id+'">'+ic(c.i,24)+'<span>'+e(c.t)+'</span></a>'}).join("")+'</nav>');
+ var pane=$(".pane"),K=window.TOOLKIT,tick,clk,lib,open;
  function byName(n){return G.filter(function(g){return g.n===n})[0]}
- function link(g){return g.cat+".html#"+g.id}
  var V={
  picker:function(){
-  pane.innerHTML='<div class="ctr"><div class="row"><label>Category<select id="fc"><option value="">Any category</option>'+S.slice(0,7).map(function(s){return'<option value="'+s.id+'">'+e(s.t)+'</option>'}).join("")+'</select></label><label>Group size<select id="fg"><option value="">Any size</option><option value="p">Pairs</option><option value="s">Small groups</option><option value="w">Whole class</option></select></label><button class="btn" id="spin">Pick a game</button></div><div class="stagebox" aria-live="polite"><div class="big" id="res">What will you play?</div><div id="rm">Choose a category or go completely random.</div><div id="ro"></div></div></div>';
+  pane.innerHTML='<div class="ctr"><div class="row"><label>Category<select id="fc"><option value="">Any category</option>'+CATS.concat(S[1]).map(function(s){return'<option value="'+s.id+'">'+e(s.t)+'</option>'}).join("")+'</select></label><label>Group size<select id="fg"><option value="">Any size</option><option value="p">Pairs</option><option value="s">Small groups</option><option value="w">Whole class</option></select></label></div><div class="stagebox" aria-live="polite"><div class="big" id="res">What will you play?</div><div id="rm">Choose a category or go completely random.</div><div id="ro"></div></div><button class="btn big" id="spin">Pick a game</button></div>';
   $("#spin").onclick=function(){
-   var c=$("#fc").value,s=$("#fg").value,L=G.filter(function(g){return(!c||g.cat===c)&&(!s||g.size.indexOf(s)>=0)});
+   var c=$("#fc").value,s=$("#fg").value,L=G.filter(function(g){return(!c||g.cat===c)&&(!s||g.size.indexOf(s)>=0)&&!g.senior});
    clearInterval(tick);$("#ro").innerHTML="";
    if(!L.length){$("#res").textContent="No match";$("#rm").textContent="No game in that category suits that group size. Try another.";return}
-   var n=0,stop=window.matchMedia("(prefers-reduced-motion:reduce)").matches?1:14;
-   $("#rm").textContent="";
-   tick=setInterval(function(){var g=pick(L);$("#res").textContent=g.n;if(++n>=stop){clearInterval(tick);$("#rm").textContent=g.time+", "+g.group.charAt(0).toLowerCase()+g.group.slice(1);$("#ro").innerHTML='<a class="btn" href="'+link(g)+'">Show me how to play</a>'}},80);
+   var n=0,stop=calm()?1:14;$("#rm").textContent="";$(".stagebox").classList.remove("hit");
+   tick=setInterval(function(){var g=pick(L);$("#res").textContent=g.n;if(++n>=stop){clearInterval(tick);$(".stagebox").classList.add("hit");$("#rm").textContent=g.time+", "+g.group.charAt(0).toLowerCase()+g.group.slice(1);$("#ro").innerHTML='<a class="btn" href="'+gameLink(g)+'">Show me how to play</a>'}},80);
   };},
  prompts:function(){
-  pane.innerHTML='<div class="ctr"><p style="margin:0">Tap a card to change it, or deal a new set for your next scene.</p><div class="pcs">'+Object.keys(K.prompts).map(function(k){return'<button class="pc" data-k="'+e(k)+'"><small>'+e(k)+'</small><b></b></button>'}).join("")+'</div><button class="btn" id="deal">Deal new cards</button></div>';
+  pane.innerHTML='<div class="ctr"><p style="margin:0">Tap a card to change it, or deal a new set for your next scene.</p><div class="pcs">'+Object.keys(K.prompts).map(function(k){return'<button class="pc" data-k="'+e(k)+'"><small>'+e(k)+'</small><b></b></button>'}).join("")+'</div><button class="btn big" id="deal">Deal new cards</button></div>';
   function deal(b){var x=$("b",b),n;do{n=pick(K.prompts[b.getAttribute("data-k")])}while(n===x.textContent);x.textContent=n}
   all(".pc").forEach(function(b){deal(b);b.onclick=function(){deal(b)}});$("#deal").onclick=function(){all(".pc").forEach(deal)};},
  timer:function(){
-  var left=60,set=60,end=0,run=false,ac;
-  pane.innerHTML='<div class="ctr"><div class="row">'+[[30,"30 sec"],[60,"1 min"],[120,"2 min"],[180,"3 min"],[300,"5 min"],[600,"10 min"]].map(function(x){return'<button class="btn line" data-s="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div><div class="clock" role="timer"></div><div class="row"><button class="btn" id="go">Start</button><button class="btn line" id="rs">Reset</button></div></div>';
-  function draw(){var s=Math.ceil(left);$(".clock").textContent=Math.floor(s/60)+":"+("0"+s%60).slice(-2);$(".clock").classList.toggle("end",s<=10);$("#go").textContent=run?"Pause":"Start"}
-  function stop(){run=false;clearInterval(tick)}
-  function bell(){if(!ac)return;[0,.35,.7].forEach(function(d){var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.25,ac.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d+.3);o.start(ac.currentTime+d);o.stop(ac.currentTime+d+.3)})}
-  $("#go").onclick=function(){
-   if(run){stop();draw();return}
-   if(left<=0)left=set;var A=window.AudioContext||window.webkitAudioContext;if(A&&!ac)ac=new A();
-   run=true;end=Date.now()+left*1000;
-   tick=setInterval(function(){left=Math.max(0,(end-Date.now())/1000);if(left<=0){stop();bell()}draw()},100);draw()};
-  $("#rs").onclick=function(){stop();left=set;draw()};
-  all("[data-s]").forEach(function(b){b.onclick=function(){stop();set=left=+b.getAttribute("data-s");draw()}});
-  clr=function(){if(ac)ac.close()};draw();},
- plans:function(){pane.innerHTML='<div class="combos">'+K.plans.map(function(c){return'<div class="combo"><h3>'+e(c[0])+'</h3><ol>'+c[1].map(function(x){var g=byName(x[0]);return'<li>'+(g?'<a href="'+link(g)+'">'+e(x[0])+'</a>':e(x[0]))+', '+x[1]+' min</li>'}).join("")+'</ol></div>'}).join("")+'</div><h3>Improvisation reminders</h3><ul>'+K.tips.map(function(t){return'<li><b>'+e(t[0])+'</b> '+e(t[1])+'</li>'}).join("")+'</ul><div class="frow"><a class="btn" href="media/posters/improvisation-reminders.pdf" target="_blank" rel="noopener">Open the reminders poster</a><a class="btn" href="media/posters/drama-reflection-page.pdf" target="_blank" rel="noopener">Open the reflection page</a></div>'}};
- function show(){var h=location.hash.slice(1);if(!V[h])h="picker";clearInterval(tick);if(clr){clr();clr=null}all(".stabs button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-t")===h);b.setAttribute("aria-pressed",b.getAttribute("data-t")===h)});V[h]()}
+  pane.innerHTML='<div class="ctr"><div class="row">'+[[30,"30 sec"],[60,"1 min"],[120,"2 min"],[180,"3 min"],[300,"5 min"],[600,"10 min"]].map(function(x){return'<button class="btn line" data-s="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div><div class="clock" role="timer"></div><div class="row"><button class="btn big" id="go">Start</button><button class="btn line big" id="rs">Reset</button></div></div>';
+  clk=Clock({secs:60,draw:function(s){$(".clock").textContent=mmss(s.left);$(".clock").classList.toggle("end",s.left<=10);$("#go").textContent=s.run?"Pause":"Start";all("[data-s]").forEach(function(b){b.classList.toggle("on",+b.getAttribute("data-s")===s.set)})}});
+  clk.reset();$("#go").onclick=clk.toggle;$("#rs").onclick=clk.reset;all("[data-s]").forEach(function(b){b.onclick=function(){clk.set(+b.getAttribute("data-s"))}});},
+ plans:function(){pane.innerHTML='<div class="combos">'+K.plans.map(function(c){return'<div class="combo"><h3>'+e(c[0])+'</h3><ol>'+c[1].map(function(x){var g=byName(x[0]);return'<li>'+(g?'<a href="'+gameLink(g)+'">'+e(x[0])+'</a>':e(x[0]))+', '+x[1]+' min</li>'}).join("")+'</ol></div>'}).join("")+'</div><h3>Improvisation reminders</h3><ul>'+K.tips.map(function(t){return'<li><b>'+e(t[0])+'</b> '+e(t[1])+'</li>'}).join("")+'</ul><div class="frow"><a class="btn" href="media/posters/improvisation-reminders.pdf" target="_blank" rel="noopener">Open the reminders poster</a><a class="btn" href="media/posters/drama-reflection-page.pdf" target="_blank" rel="noopener">Open the reflection page</a></div>'}};
+ function show(){
+  var h=decodeURIComponent(location.hash.slice(1)).split("/"),t=h[0],c=CATS.filter(function(x){return x.id===t})[0];
+  if(!V[t]&&!c)t="picker";clearInterval(tick);if(clk){clk.kill();clk=null}
+  all("[data-t]").forEach(function(b){var on=b.getAttribute("data-t")===t;b.classList.toggle("on",on);if(b.tagName==="A")on?b.setAttribute("aria-current","true"):b.removeAttribute("aria-current");else b.setAttribute("aria-pressed",on)});
+  pane.classList.toggle("bare",!!c);
+  if(c){if(open!==c.id){lib=library(pane,G.filter(function(g){return g.cat===c.id}),gameCard,function(g){return g.video},c.id+"/",c.t);open=c.id}lib(h[1])}
+  else{open="";pane.scrollTop=0;V[t]()}
+ }
  all(".stabs button").forEach(function(b){b.onclick=function(){location.hash=b.getAttribute("data-t")}});
  window.addEventListener("hashchange",show);show();
 },
 sources:function(){
  var X=window.SOURCES,v=G.filter(function(g){return g.video});
  function cite(c){return'<li>'+c[0]+' '+(c[1]?ext(c[1],c[1]):'')+'</li>'}
- shell("flow",'<div class="doc"><p>Game instructions are adapted for students from the Junior Drama Games Handbook. The Theatresports games are adapted from Impro Australia’s Schools Challenge Handbook. Links were last checked on '+e(X.checked)+'.</p><h2>Helpful websites</h2><ul>'+X.sites.map(function(s){return'<li><b>'+ext(s[1],s[0])+'</b> '+e(s[2])+'</li>'}).join("")+'</ul><h2>Victorian Curriculum F–10 Version 2.0: Drama</h2><p>Suggested links between each section and the content descriptions.</p><div class="tw"><table><tr><th>Section</th><th>Levels 7 and 8</th><th>Levels 9 and 10</th></tr>'+X.map.map(function(r){return'<tr><td>'+e(r[0])+'</td><td>'+r[1].join(", ")+'</td><td>'+r[2].join(", ")+'</td></tr>'}).join("")+'</table></div><h3>What the codes say</h3><ul>'+Object.keys(X.codes).map(function(k){return'<li><b>'+k+'</b> '+e(X.codes[k])+'</li>'}).join("")+'</ul><h2>References</h2><ul>'+X.refs.map(cite).join("")+'</ul><h2>Videos</h2><p>Every video belongs to its creator and plays from YouTube.</p><ul>'+X.videos.map(cite).join("")+'</ul></div>');
+ shell("flow",'<div class="doc"><p>Game instructions are adapted for students from the Junior Drama Games Handbook. Theatresports games, time limits and judging areas are adapted from Impro Australia’s Schools Challenge handbook. Links were last checked on '+e(X.checked)+'.</p><h2>Helpful websites</h2><ul>'+X.sites.map(function(s){return'<li><b>'+ext(s[1],s[0])+'</b> '+e(s[2])+'</li>'}).join("")+'</ul><h2>Victorian Curriculum F–10 Version 2.0: Drama</h2><p>Suggested links between each section and the content descriptions.</p><div class="tw"><table><tr><th>Section</th><th>Levels 7 and 8</th><th>Levels 9 and 10</th></tr>'+X.map.map(function(r){return'<tr><td>'+e(r[0])+'</td><td>'+r[1].join(", ")+'</td><td>'+r[2].join(", ")+'</td></tr>'}).join("")+'</table></div><h3>What the codes say</h3><ul>'+Object.keys(X.codes).map(function(k){return'<li><b>'+k+'</b> '+e(X.codes[k])+'</li>'}).join("")+'</ul><h2>References</h2><ul>'+X.refs.map(cite).join("")+'</ul><h2>Extension task materials</h2><ul>'+(X.ext||[]).map(cite).join("")+'</ul><h2>Videos</h2><p>Every video belongs to its creator and plays from YouTube.</p><ul>'+X.videos.map(cite).join("")+'</ul></div>');
 }};
 pages[P.type]();
 document.title=me?me.t+" – Junior Drama":"Junior Drama";
